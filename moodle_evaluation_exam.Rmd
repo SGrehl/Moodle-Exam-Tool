@@ -1,0 +1,30 @@
+---
+title: "`r infos$title`"
+author: "`r infos$author`"
+header-includes:
+   - \usepackage{longtable}
+   - \usepackage{tabu}
+   - \usepackage{booktabs}
+   - \usepackage{xcolor}
+   - \usepackage{colortbl}
+output: 
+  pdf_document:
+    latex_engine: xelatex
+    includes: 
+      in_header: "preamble.tex"
+---
+
+```{r, echo=FALSE}
+library(knitr)
+library(kableExtra)
+
+kable(exam, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Zusammenfassung")) %>%
+    column_spec(1, width = "3cm") %>%
+    column_spec(2, width = "13cm") %>%
+    row_spec (infos$lines,hline_after = T) %>%
+    row_spec(design[["correct"  ,"rows"]] , background  = design["correct"   ,"color"] ) %>%
+    row_spec(design[["wrong"    ,"rows"]] , background  = design["wrong"     ,"color"] ) %>%
+    row_spec(design[["partially","rows"]] , background  = design["partially" ,"color"] ) %>%
+    row_spec(design[["special"  ,"rows"]] , background  = design["special"   ,"color"] )
+
+```

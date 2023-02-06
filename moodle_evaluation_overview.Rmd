@@ -1,0 +1,54 @@
+---
+title: "`r infos$title` Übersicht"
+author: "`r infos$author`"
+header-includes:
+   - \usepackage{longtable}
+   - \usepackage{tabu}
+   - \usepackage{booktabs}
+   - \usepackage{xcolor}
+   - \usepackage{colortbl}
+output: 
+  pdf_document:
+    latex_engine: xelatex
+    includes: 
+      in_header: "preamble.tex"
+---
+# Bewertungstabellen
+
+```{r, echo=FALSE, comment=NA}
+library(knitr)
+library(kableExtra)
+
+if (infos$grading_scale$hartefall) {
+  cat("Härtefall eingetreten")
+  scale <- infos$grading_scale$scale
+  scale$points_hartefall = ceiling(scale$points_hartefall*2)/2
+  mycolnames = c("Note", "Min. Punkte Normal", "Min. Punkte Härtefall")
+} else {
+  cat("Härtefall nicht eingetreten")
+  scale <- infos$grading_scale$scale %>% 
+    select(grade, points_normal)
+  mycolnames = c("Note", "Min. Punkte Normal")
+} 
+scale$points_normal    = ceiling(scale$points_normal*2)/2
+
+cat(paste0("Insgesamt konnten ",infos$grading_scale$mp, " Punkte erreicht werden."))
+
+kable(scale, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = mycolnames) %>%
+    column_spec(1, width = "4cm") %>%
+    column_spec(2, width = "4cm") %>% 
+    column_spec(3, width = "4cm")
+```
+# Ergebnisse
+
+```{r, echo=FALSE, comment=NA}
+mytable <- data.frame(t(t(table(infos$exams$`Note`)))) %>% select(Var1, Freq)
+
+cat(paste0("Insgesamt wurden ",nrow(infos$exams), " Klausuren eingereicht"))
+
+cat(paste0("Die Durchfallquote betägt ",round(mytable[nrow(mytable),2]/nrow(infos$exams)*100,1), "%"))
+
+kable(mytable, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Note", "Anzahl"), align="rr") %>%
+    column_spec(1, width = "4cm") %>%
+    column_spec(2, width = "4cm") 
+```
