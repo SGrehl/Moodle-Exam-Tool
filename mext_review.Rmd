@@ -1,6 +1,6 @@
 ---
-title: "`r infos$title`"
-author: "`r infos$author`"
+title: "`r exam$title`"
+author: "`r exam$author`"
 header-includes:
    - \usepackage{longtable}
    - \usepackage{tabu}
@@ -18,10 +18,10 @@ output:
 library(knitr)
 library(kableExtra)
 
-kable(exam, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Zusammenfassung")) %>%
+kable(case, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Zusammenfassung")) %>%
     column_spec(1, width = "3cm") %>%
     column_spec(2, width = "13cm") %>%
-    row_spec (infos$lines,hline_after = T) %>%
+    row_spec (exam$lines,hline_after = T) %>%
     row_spec(design[["correct"  ,"rows"]] , background  = design["correct"   ,"color"] ) %>%
     row_spec(design[["wrong"    ,"rows"]] , background  = design["wrong"     ,"color"] ) %>%
     row_spec(design[["partially","rows"]] , background  = design["partially" ,"color"] ) %>%

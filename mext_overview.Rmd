@@ -1,6 +1,6 @@
 ---
-title: "`r infos$title` Übersicht"
-author: "`r infos$author`"
+title: "`r exam$title` Übersicht"
+author: "`r exam$author`"
 header-includes:
    - \usepackage{longtable}
    - \usepackage{tabu}
@@ -19,20 +19,20 @@ output:
 library(knitr)
 library(kableExtra)
 
-if (infos$grading_scale$hartefall) {
+if (exam$grading_scale$hartefall) {
   cat("Härtefall eingetreten")
-  scale <- infos$grading_scale$scale
+  scale <- exam$grading_scale$scale
   scale$points_hartefall = ceiling(scale$points_hartefall*2)/2
   mycolnames = c("Note", "Min. Punkte Normal", "Min. Punkte Härtefall")
 } else {
   cat("Härtefall nicht eingetreten")
-  scale <- infos$grading_scale$scale %>% 
+  scale <- exam$grading_scale$scale %>% 
     select(grade, points_normal)
   mycolnames = c("Note", "Min. Punkte Normal")
 } 
 scale$points_normal    = ceiling(scale$points_normal*2)/2
 
-cat(paste0("Insgesamt konnten ",infos$grading_scale$mp, " Punkte erreicht werden."))
+cat(paste0("Insgesamt konnten ",exam$grading_scale$mp, " Punkte erreicht werden."))
 
 kable(scale, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = mycolnames) %>%
     column_spec(1, width = "4cm") %>%
@@ -42,11 +42,11 @@ kable(scale, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = my
 # Ergebnisse
 
 ```{r, echo=FALSE, comment=NA}
-mytable <- data.frame(t(t(table(infos$exams$`Note`)))) %>% select(Var1, Freq)
+mytable <- data.frame(t(t(table(exam$results$`Note`)))) %>% select(Var1, Freq)
 
-cat(paste0("Insgesamt wurden ",nrow(infos$exams), " Klausuren eingereicht"))
+cat(paste0("Insgesamt wurden ",nrow(exam$results), " Klausuren eingereicht"))
 
-cat(paste0("Die Durchfallquote betägt ",round(mytable[nrow(mytable),2]/nrow(infos$exams)*100,1), "%"))
+cat(paste0("Die Durchfallquote betägt ",round(mytable[nrow(mytable),2]/nrow(exam$results)*100,1), "%"))
 
 kable(mytable, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Note", "Anzahl"), align="rr") %>%
     column_spec(1, width = "4cm") %>%
