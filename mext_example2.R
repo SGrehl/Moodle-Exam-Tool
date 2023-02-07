@@ -18,12 +18,12 @@ library(tidyverse)
 
 source("mext_functions.R")
 
-exam <- list(title       = "Ausgewählte Fragen soziologischer Theoriebildung - WiSe 22/23", 
-             title_short = "2022_23_AusgewählteFragen",
+exam <- list(title       = "Klausur mit offen und geschlossenen Fragen - WiSe 22/23", 
+             title_short = "2022_23_Klausur2",
              author      = "Prüfungsstelle Soziologie",
-             file_answers    = "Ausgewählte Fragen-Klausur Ausgewählte Fragen soziologischer Theoriebildung - 01.02.2023-Antworten.csv",
-             file_evaluation = "Ausgewählte Fragen-Klausur Ausgewählte Fragen soziologischer Theoriebildung - 01.02.2023-Bewertungen.csv",
-             folder = "reports",                                 # folder where to save the pdfs/csv
+             file_answers    = "ExampleDataSet-2-Antworten.csv",
+             file_evaluation = "ExampleDataSet-2-Bewertungen.csv",
+             folder = "reports",                                # folder where to save the pdfs/csv
              questions_points_max = c(0,rep(0.5,30),rep(3,5)),  # normally c(0,rep(1,41))
              questions_without_evaluation = c(1),               # select questions without evaluation, in our case question 1 ask about the 'matrikelnummer'
              questions_special = c(),                           # select questions with 'special' treatment (u are free to choose what this mean), normally c()

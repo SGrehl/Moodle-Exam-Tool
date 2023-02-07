@@ -18,11 +18,11 @@ library(tidyverse)
 
 source("mext_functions.R")
 
-exam <- list(title       = "Grundzüge der Soziologie I - WiSe 22/23", 
-             title_short = "2022_23_GZI",
+exam <- list(title       = "Klausur nur mit MC-Fragen - WiSe 22/23", 
+             title_short = "2022_23_Klausur1",
              author      = "Prüfungsstelle Soziologie",
-             file_answers    = "Grundzüge1_VL_2223-Klausur Grundzüge der Soziologie - 31.01.2023-Antworten.csv",
-             file_evaluation = "Grundzüge1_VL_2223-Klausur Grundzüge der Soziologie - 31.01.2023-Bewertungen.csv",
+             file_answers    = "ExampleDataSet-1-Antworten.csv",
+             file_evaluation = "ExampleDataSet-1-Bewertungen.csv",
              folder = "reports",                                 # folder where to save the pdfs/csv
              questions_points_max = c(0,rep(1,22),0,rep(1,18)),  # first and 24th question each count 0 points, all others 1 point
              questions_without_evaluation = c(1),                # select questions without evaluation, in our case question 1 ask about the 'matrikelnummer'
