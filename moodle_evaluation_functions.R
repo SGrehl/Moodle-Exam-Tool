@@ -112,7 +112,9 @@ add_exams <- function(infos, answers) {
              `Punktzahl offen` =  select(., ends_with(c(paste0("Punkte ",c(1:length(infos$questions_points_max))[!selection])))) %>% rowSums()) %>% 
       mutate(`Note MC`    = get_grade(`Punktzahl MC`   , infos$grading_scaleMC),
              `Note offen` = get_grade(`Punktzahl offen`, infos$grading_scaleOF)) %>% 
-      mutate( Note = floor((`Note MC` + `Note offen`) * 5) / 10) %>%
+      mutate( Note = if_else(`Note MC` + `Note offen` > 8, 
+                             5.0, # if the average grade is greater than 4.0 it results in a straight 5.0 
+                             floor((`Note MC` + `Note offen`) * 5) / 10)) %>%
       mutate( `Punktzahl MC`    = paste0(`Punktzahl MC`   ," von ", infos$grading_scaleMC$mp),
               `Punktzahl offen` = paste0(`Punktzahl offen`," von ", infos$grading_scaleMC$mp),)
   }
