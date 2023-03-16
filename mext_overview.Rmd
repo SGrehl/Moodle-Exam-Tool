@@ -46,7 +46,13 @@ mytable <- data.frame(t(t(table(exam$results$`Note`)))) %>% select(Var1, Freq)
 
 cat(paste0("Insgesamt wurden ",nrow(exam$results), " Klausuren eingereicht"))
 
-cat(paste0("Die Durchfallquote betägt ",round(mytable[nrow(mytable),2]/nrow(exam$results)*100,1), "%"))
+if (mytable[nrow(mytable),1] == 5) {
+  failed = mytable[nrow(mytable),2]
+} else {
+  failed = 0
+}
+
+cat(paste0("Die Durchfallquote betägt ",round(failed/nrow(exam$results)*100,1), "%"))
 
 kable(mytable, booktabs = TRUE, format = "latex", longtable = TRUE, col.names = c("Note", "Anzahl"), align="rr") %>%
     column_spec(1, width = "4cm") %>%
