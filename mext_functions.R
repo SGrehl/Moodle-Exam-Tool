@@ -176,8 +176,12 @@ add_results <- function(exam, results) {
 load_exam_files <- function(exam) {
   
   # read cvs
-  answers    <- read_csv(exam$file_answers) %>% 
-    rename("Gesamtpunktzahl" = 7) %>% 
+  answers    <- read_csv(exam$file_answers) 
+  
+  column_number <- grep("^Bewertung", names(answers))
+  
+  answers    <- answers %>% 
+    rename("Gesamtpunktzahl" = column_number) %>% 
     add_column(" "     = "Erläuterung", 
                "  "    = "Alles richtig", 
                "   "   = "Teilweise richtig", 
@@ -189,10 +193,12 @@ load_exam_files <- function(exam) {
     mutate_all(~ ifelse(. == "-", 0, .)) %>%     # replace "-" (NA) with 0 points # TO BE REPLACED BY mutate(across(everything(), ....))
     mutate(across(starts_with("F"), as.numeric)) # change all points to numeric
   
+  column_number <- grep("^Bewertung", names(evaluation))
+  
   # rename points
   for(.i in 1:length(exam$questions_points_max)) {
     evaluation <- evaluation %>% 
-      rename( !!paste0("Punkte ",.i) := 7+.i)
+      rename( !!paste0("Punkte ",.i) := column_number+.i)
   }
   
   # add points
