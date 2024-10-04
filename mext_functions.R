@@ -204,7 +204,7 @@ load_exam_files <- function(exam) {
   # add points
   answers <- full_join(answers, 
                        evaluation %>% 
-                         select(Nachname, Vorname,`Begonnen am`, starts_with("Punkte")))
+                         select(Nachname, Vorname,`Begonnen`, starts_with("Punkte")))
   
   # relocate point columns
   for(.i in 1:length(exam$questions_points_max)) {
