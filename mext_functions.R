@@ -1,3 +1,6 @@
+# required by the "generate_excel" method
+library(openxlsx)
+
 # generates a pdf for a single case
 generate_review <- function(exam, nr) {
   case   <- t(t(t(exam$results[nr,])))
@@ -75,6 +78,28 @@ generate_csv <- function(exam) {
                select(`Antwort 1`, Vorname, Nachname, Gesamtpunktzahl, Note, starts_with("Punkte ")) %>% 
                rename(Matrikelnummer = `Antwort 1`),
              paste0(exam$folder, "/", gsub("[:/*?\"<>|.]", "", exam$title_short),"_ergebnisse.csv"))
+}
+
+generate_excel <- function(exam) {
+  df <- exam$results %>% 
+    select(`Antwort 1`, Vorname, Nachname, Gesamtpunktzahl, Note, starts_with("Punkte ")) %>% 
+    rename(Matrikelnummer = `Antwort 1`)
+  
+  wb <- createWorkbook()
+  addWorksheet(wb, "Ergebnisse")
+  
+  # Echte Excel-Tabelle mit Filter-Dropdowns
+  writeDataTable(wb, "Ergebnisse", df,
+                 tableStyle = "TableStyleMedium2",
+                 withFilter = TRUE)
+  
+  # Spaltenbreiten automatisch, Kopfzeile fixieren
+  setColWidths(wb, "Ergebnisse", cols = 1:ncol(df), widths = "auto")
+  freezePane(wb, "Ergebnisse", firstRow = TRUE)
+  
+  saveWorkbook(wb,
+               paste0(exam$folder, "/", gsub("[:/*?\"<>|.]", "", exam$title_short), "_ergebnisse.xlsx"),
+               overwrite = TRUE)
 }
 
 get_design <- function(exam) {
